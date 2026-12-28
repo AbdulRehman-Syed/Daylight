@@ -1,5 +1,5 @@
-import {citySearch,forecast,locate} from './weather.js';
-import {get,drawWeather} from './ui.js';
+import {citySearch,forecast,locate} from './weather.js?v=horizon';
+import {get,drawWeather} from './ui.js?v=horizon';
 
 let controller,current,fahrenheit=false;
 const status=get('status');
@@ -27,7 +27,7 @@ async function load(pick){
     }
     const data=await forecast(places[0],signal);
     if(signal.aborted)throw Error();
-    current=data;drawWeather(current,fahrenheit);status.textContent='';
+    current=data;get('hour').value=0;drawWeather(current,fahrenheit);status.textContent='';
   }catch(e){
     if(!signal.aborted||signal.reason==='timeout'){
       status.textContent=(signal.aborted?'Request timed out.':e instanceof TypeError?'Cannot reach the weather service. Try again shortly.':e.message)

@@ -1,8 +1,8 @@
 # Daylight · City forecasts
 
-[Open Daylight](https://abdulrehman-syed.github.io/weather-app/)
+[Open Daylight](https://abdulrehman-syed.github.io/weather-app/?v=horizon)
 
-Search for a city, disambiguate places with the same name and check the next five days in Celsius or Fahrenheit. The animated landscape follows local daylight. The first view uses Riyadh. The location button asks for permission and rounds coordinates to two decimals before requesting a forecast.
+Search for a city, disambiguate places with the same name and check the next five days in Celsius or Fahrenheit. Use the 24-hour slider to preview forecast conditions, local daylight, clouds and precipitation. The sun and moon positions are illustrative. The first view uses Riyadh. The location button asks for permission and rounds coordinates to two decimals before requesting a forecast.
 
 ## Implementation
 

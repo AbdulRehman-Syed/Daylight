@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Daylight • Local weather</title>
-<link rel="stylesheet" href="./src/css/styles.css">
+<link rel="stylesheet" href="./src/css/styles.css?v=horizon">
 </head>
 <body>
 <header><div class="logo"><span aria-hidden="true">✳</span> Daylight</div><button id="unit" aria-label="Switch temperature units">°C / °F</button></header>
@@ -16,12 +16,59 @@
   <div class="presets"><button data-city="Riyadh">Riyadh</button><button data-city="Tokyo">Tokyo</button><button data-city="London">London</button><button id="here">◎ Use my location</button></div>
   <p role="status" id="status">Getting the latest forecast…</p>
   <section id="current" aria-label="Conditions" hidden>
-    <div class="sky" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-    <div class="weather"><h1></h1><p id="time"></p><strong id="temp"></strong><p id="condition"></p></div>
+    <div class="sky" aria-hidden="true">
+      <div class="stars"></div>
+      <b></b>
+      <svg class="clouds" viewBox="0 0 1000 470" preserveAspectRatio="xMaxYMax slice">
+        <defs><g id="cloud" fill="currentColor">
+          <path d="M10 62 Q0 56 18 53 L45 51 A25 25 0 0 1 74 31 A46 46 0 0 1 157 35 Q178 28 186 46 Q229 45 239 63Z"/>
+        </g></defs>
+        <use href="#cloud" x="589" y="100"/><use href="#cloud" x="895" y="42"/><use href="#cloud" x="230" y="190"/>
+      </svg>
+      <svg class="hills" viewBox="0 0 1000 470" preserveAspectRatio="xMaxYMax slice">
+        <defs>
+          <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+            <stop stop-color="#d0d4df"/><stop offset="1" stop-color="#a0bade"/>
+          </linearGradient>
+          <path id="pine" d="M0 0 -6 17 -3 16 -10 30 -6 28 -13 41 -2 39 -2 45 2 45 2 39 13 41 6 28 10 30 3 16 6 17Z"/>
+          <g id="group"><use href="#pine" x="8"/><use href="#pine" x="28" y="7"/><use href="#pine" x="42" y="-9"/><use href="#pine" x="57" y="10"/></g>
+        </defs>
+        <path fill="url(#stone)" d="M0 290 210 240 360 320 580 178 666 254 742 214 790 250 921 134 1000 200V470H0Z"/>
+        <path fill="#fff6e6" d="m514 221 66-43 48 42-38-14-8 9-9-10-25 12 10-16Zm309 0 98-87 79 66-53-18-19-22-10 20-13-6-39 31 11-25Z"/>
+        <path fill="#829ec6" d="M0 310 200 269 331 290 385 281 545 324 730 222 776 245 861 214 950 245 1000 223V470H0Z"/>
+        <path fill="#5380aa" d="M0 326Q136 302 282 323T582 306Q629 286 689 305T900 256L1000 247V470H0Z"/>
+        <g fill="#34628a">
+          <g class="farforest"></g>
+          <path d="M0 345Q315 325 545 387T1000 286V470H0Z"/>
+        </g>
+        <g transform="translate(812 313)">
+          <path fill="#f58c4a" d="M0 27 24 1 48 27V61H0Z"/>
+          <path fill="#d56740" d="M48 27H97V61H48Z"/>
+          <path fill="#163455" d="M-6 28 23-5H76L104 29H45L23 5 0 30Z"/>
+          <path fill="#243b5c" d="M8 35H20V59H8ZM28 35H40V48H28ZM58 34H69V45H58ZM78 34H89V45H78Z"/>
+          <path class="window" fill="#ffdb8b" d="M29 36H39V47H29ZM59 35H68V44H59ZM79 35H88V44H79Z"/>
+          <path fill="#173551" d="M56 -16H65V3H56Z"/>
+        </g>
+        <g fill="#1c466c"><g class="forest"></g>
+          <path d="M0 430Q90 380 290 419Q490 454 768 375T1000 350V470H0Z"/>
+        </g>
+        <path fill="#102e4c" d="M0 468 C327 400 503 530 785 438 Q900 390 1000 400V470H0Z"/>
+        <g fill="#102e4c"><use href="#group" transform="translate(884 314) scale(2.7)"/><use href="#group" transform="translate(930 208) scale(5)"/></g>
+      </svg>
+      <div class="fall"></div>
+    </div>
+    <button id="motion" aria-label="Pause landscape" aria-pressed="false"><svg viewBox="0 0 18 16" fill="currentColor" aria-hidden="true"><path d="M4 1h3v14H4zm7 0h3v14h-3z"/></svg></button>
+    <div class="weather"><h1></h1><p id="time" title="Local time at the selected location"></p><strong id="temp"></strong><p id="condition"></p></div>
     <dl><div><dt>Feels like</dt><dd id="feels"></dd></div><div><dt>Humidity</dt><dd id="humidity"></dd></div><div><dt>Wind</dt><dd id="wind"></dd></div></dl>
+  </section>
+  <section id="timeline" aria-label="Hourly outlook" hidden>
+    <div class="hourTitle"><h2>24-hour outlook</h2><button id="now">Back to now</button></div>
+    <label for="hour">Preview hourly forecast</label>
+    <input type="range" id="hour" min="0" max="24" step="1" value="0">
+    <div id="hours"></div>
   </section>
   <section id="week" hidden><h2>Five-day outlook</h2><div id="days"></div></section>
 </main>
-<footer><a href="https://open-meteo.com/">Weather data by Open-Meteo</a> <a href="https://abdulrehman-syed.github.io/portfolio/">Abdulrehman Syed ↗</a></footer>
-<script type="module" src="./src/js/app.js"></script>
+<footer><a href="https://open-meteo.com/">Weather data by Open-Meteo</a> <a href="https://abdulrehman-syed.github.io/portfolio/?v=horizon">Abdulrehman Syed →</a></footer>
+<script type="module" src="./src/js/app.js?v=horizon"></script>
 </body></html>

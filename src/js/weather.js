@@ -24,13 +24,23 @@ export async function citySearch(name,signal) {
 
 export async function forecast(place,signal) {
   const {latitude,longitude}=place;
-  const {current:c,daily:d,timezone}=await read('https://api.open-meteo.com/v1/forecast',{
+  const {current:c,daily:d,hourly:h,timezone}=await read('https://api.open-meteo.com/v1/forecast',{
     latitude,longitude,timezone:'auto',forecast_days:5,
+    hourly:'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m',
     current:'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m',
     daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
   },signal);
   if(!Number.isFinite(c?.temperature_2m)||d?.time?.length!==5)throw new Error('Missing forecast data.');
-  return {...place,timezone,localTime:c.time,temperature:c.temperature_2m,feelsLike:c.apparent_temperature,
+  const hours=[];
+  if(h?.time) {
+    for(let i=0;i<h.time.length&&hours.length<24;i++){
+      if(h.time[i]<=c.time||!Number.isFinite(h.temperature_2m[i]))continue;
+      hours.push({localTime:h.time[i],temperature:h.temperature_2m[i],feelsLike:h.apparent_temperature[i],
+        humidity:h.relative_humidity_2m[i],windSpeed:h.wind_speed_10m[i],day:Boolean(h.is_day[i]),
+        ...condition(h.weather_code[i],h.is_day[i])});
+    }
+  }
+  return {...place,timezone,hours,localTime:c.time,temperature:c.temperature_2m,feelsLike:c.apparent_temperature,
     humidity:c.relative_humidity_2m,windSpeed:c.wind_speed_10m,day:Boolean(c.is_day),
     ...condition(c.weather_code,c.is_day),
     days:d.time.map((date,i)=>({date:new Date(date+'T12:00:00'),high:d.temperature_2m_max[i],
